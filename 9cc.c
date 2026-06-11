@@ -37,6 +37,7 @@ Token *token;
 char *user_input;
 bool consume(char op);
 Node *expr();
+Node *unary();
 Node *primary();
 Node *new_node(NodeKind kind, Node *lhs, Node *rhs) {
     Node *node = calloc(1, sizeof(Node));
@@ -50,6 +51,13 @@ Node *new_node_num(int val) {
     node->kind = ND_NUM;
     node->val = val;
     return node;
+}
+Node *unary() {
+    if (consume('+'))
+        return unary();
+    if (consume('-'))
+        return new_node(ND_SUB, new_node_num(0), unary());
+    return primary();
 }
 Node *primary() {
     if (consume('(')) {
