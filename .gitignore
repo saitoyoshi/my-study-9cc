@@ -7,3 +7,4 @@ a.out
 gen_doc/
 foo
 foo.c
+*.bak
