@@ -1,6 +1,10 @@
 CFLAGS=-std=c11 -g -static
+SRCS   = $(filter-out 9cc.c,$(wildcard *.c))
+OBJS=$(SRCS:.c=.o)
+9cc: $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
-9cc: 9cc.c
+$(OBJS): 9cc.h
 
 test: 9cc
 	./test.sh
