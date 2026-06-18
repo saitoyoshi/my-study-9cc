@@ -8,6 +8,7 @@
 
 // tokenize.c
 typedef enum {
+  TK_IDENT,
   TK_PUNCT,//keywords or puncuators
   TK_NUM,
   TK_EOF,
@@ -40,7 +41,9 @@ typedef enum {
     ND_NE,
     ND_LT,
     ND_LE,
+    ND_ASSIGN,
     ND_EXPR_STMT,
+    ND_VAR,
     ND_NUM,
 } NodeKind;
 typedef struct Node Node;
@@ -49,6 +52,7 @@ struct Node {
     Node *next;
     Node *lhs;
     Node *rhs;
+    char name; // used if kind == nd_var
     int val;
 };
 Node *parse(Token *tok);
