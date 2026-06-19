@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L
 #include <assert.h>
 #include <ctype.h>
 #include <stdarg.h>
@@ -5,7 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+typedef struct Node Node;
 // tokenize.c
 typedef enum {
   TK_IDENT,
@@ -31,6 +32,21 @@ Token *skip(Token *tok, char *op);
 Token *tokenize(char *p);
 
 //parse.c
+
+// local variables
+typedef struct Obj Obj;
+struct Obj {
+  Obj *next;
+  char *name;
+  int offset;
+};
+typedef struct Function Function;
+struct Function {
+  Node *body;
+  Obj *locals;
+  int stack_size;
+};
+// ast node
 typedef enum {
     ND_ADD,
     ND_SUB,
@@ -46,15 +62,14 @@ typedef enum {
     ND_VAR,
     ND_NUM,
 } NodeKind;
-typedef struct Node Node;
 struct Node {
     NodeKind kind;
     Node *next;
     Node *lhs;
     Node *rhs;
-    char name; // used if kind == nd_var
+    Obj *var; // used if kind == nd_var
     int val;
 };
-Node *parse(Token *tok);
+Function *parse(Token *tok);
 // codege.nc
-void codegen(Node *node);
+void codegen(Function *prog);
