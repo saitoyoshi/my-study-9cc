@@ -61,6 +61,7 @@ typedef enum {
     ND_ASSIGN,
     ND_RETURN,
     ND_IF,
+    ND_FOR,
     ND_BLOCK,
     ND_EXPR_STMT,
     ND_VAR,
@@ -74,6 +75,8 @@ struct Node {
     Node *cond;
     Node *then;
     Node *els;
+    Node *init;
+    Node *inc;
     Node *body;
     Obj *var; // used if kind == nd_var
     int val;
