@@ -20,7 +20,7 @@ static void gen_addr(Node *node) {
 		printf("  lea %d(%%rbp), %%rax\n", node->var->offset);
 		return;
 	}
-	error("not an lvalue");
+	error_tok(node->tok,"not an lvalue");
 }
 static void gen_expr(Node *node) {
 	switch (node->kind) {
@@ -77,7 +77,7 @@ static void gen_expr(Node *node) {
 			printf("  movzb %%al, %%rax\n");
 			return;
 	}
-	error("invalid expression");
+	error_tok(node->tok,"invalid expression");
 }
 static void gen_stmt(Node *node) {
 	switch (node->kind) {
@@ -123,7 +123,7 @@ static void gen_stmt(Node *node) {
 			gen_expr(node->lhs);
 			return;
 	}
-	error("invalid statement");
+	error_tok(node->tok,"invalid statement");
 }
 static void assign_lvar_offsets(Function *prog) {
 	int offset = 0;
