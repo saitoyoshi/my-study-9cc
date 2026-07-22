@@ -1,5 +1,6 @@
 #include "9cc.h"
 static int depth;
+static void gen_expr(Node *node);
 static int count(void) {
 	static int i = 1;
 	return i++;
@@ -16,9 +17,13 @@ static int align_to(int n, int align) {
 	return (n+align-1)/align*align;
 }
 static void gen_addr(Node *node) {
-	if (node->kind == ND_VAR) {
-		printf("  lea %d(%%rbp), %%rax\n", node->var->offset);
-		return;
+	switch (node->kind) {
+		case ND_VAR:
+			printf("  lea %d(%%rbp), %%rax\n", node->var->offset);
+			return;
+		case ND_DEREF:
+			gen_expr(node->lhs);
+			return;
 	}
 	error_tok(node->tok,"not an lvalue");
 }
@@ -41,6 +46,13 @@ static void gen_expr(Node *node) {
 			gen_expr(node->rhs);
 			pop("%rdi");
 			printf("  mov %%rax, (%%rdi)\n");
+			return;
+		case ND_DEREF:
+			gen_expr(node->lhs);
+			printf("  mov (%%rax), %%rax\n");
+			return;
+		case ND_ADDR:
+			gen_addr(node->lhs);
 			return;
 	}
 	gen_expr(node->rhs);
