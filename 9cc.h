@@ -31,6 +31,7 @@ void error_tok(Token *tok,char *fmt, ...);
 //現在のトークンがopにマッチするかcomsumeする
 bool equal(Token *tok,char *op);
 Token *skip(Token *tok, char *op);
+bool consume(Token **rest, Token *tok,char *str);
 Token *tokenize(char *p);
 
 //parse.c
@@ -40,6 +41,7 @@ typedef struct Obj Obj;
 struct Obj {
   Obj *next;
   char *name;
+  Type *ty;
   int offset;
 };
 typedef struct Function Function;
@@ -94,10 +96,12 @@ typedef enum {
 } TypeKind;
 struct Type {
   TypeKind kind;
-  Type *base;
+  Type *base; // pointer
+  Token *name; //declaration
 };
 extern Type *ty_int;
 bool is_integer(Type *ty);
+Type *pointer_to(Type *base);
 void add_type(Node *node);
 // codegen.c
 void codegen(Function *prog);
