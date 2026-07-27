@@ -87,6 +87,7 @@ struct Node {
     Node *inc;
     Node *body;
     char *funcname;
+    Node *args;
     Obj *var; // used if kind == nd_var
     int val;
 };
